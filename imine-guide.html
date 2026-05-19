@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iMine — Your First Bitcoin Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #F5C842;
+    --gold-dim: #c9a030;
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --text: #f0ece0;
+    --muted: #888880;
+    --accent: #F5C842;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 32px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(245,200,66,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(245,200,66,0.3);
+    padding: 6px 14px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 12vw, 96px);
+    line-height: 0.92;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  h1 span {
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    margin-top: 24px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: #fff; transform: translateY(-1px); }
+
+  .hero-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(245,200,66,0.3), transparent);
+    margin: 0 32px;
+  }
+
+  /* SECTION */
+  section {
+    padding: 72px 32px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 8vw, 56px);
+    line-height: 1;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+
+  p {
+    color: #c8c4b4;
+    font-weight: 300;
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+
+  /* TRUTH BLOCKS */
+  .truth-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  .truth-item {
+    background: var(--surface);
+    padding: 28px 32px;
+    border-left: 3px solid var(--gold);
+    transition: background 0.2s;
+  }
+
+  .truth-item:hover { background: var(--surface2); }
+
+  .truth-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(245,200,66,0.2);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .truth-title {
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .truth-body {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    align-items: start;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--gold);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .step-title {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .step-body {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  /* PACKAGES PREVIEW */
+  .packages-section {
+    padding: 72px 32px;
+    background: var(--surface);
+  }
+
+  .packages-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 560px) {
+    .pkg-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .pkg-card {
+    background: var(--bg);
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .pkg-card:hover { transform: translateY(-3px); }
+
+  .pkg-card.featured {
+    border: 1px solid var(--gold);
+  }
+
+  .pkg-badge {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+
+  .pkg-name {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .pkg-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .pkg-unit {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* FAQ */
+  .faq {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .faq-item {
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 20px 24px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+    user-select: none;
+  }
+
+  .faq-q::after {
+    content: '+';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--gold);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 24px;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-bottom: 20px;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 80px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(245,200,66,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    max-width: 500px;
+    margin: 0 auto 16px;
+  }
+
+  .cta-section p {
+    max-width: 420px;
+    margin: 0 auto 40px;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ANIMATE IN */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* BITCOIN TICKER STRIP */
+  .ticker {
+    background: var(--gold);
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: scroll 20s linear infinite;
+  }
+
+  .ticker-inner span {
+    margin: 0 32px;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Bitcoin Mining</span><span>•</span>
+    <span>Passive Income</span><span>•</span>
+    <span>No Hardware</span><span>•</span>
+    <span>Daily Earnings</span><span>•</span>
+    <span>iMine</span><span>•</span>
+    <span>Bitcoin Mining</span><span>•</span>
+    <span>Passive Income</span><span>•</span>
+    <span>No Hardware</span><span>•</span>
+    <span>Daily Earnings</span><span>•</span>
+    <span>iMine</span><span>•</span>
+    <span>Bitcoin Mining</span><span>•</span>
+    <span>Passive Income</span><span>•</span>
+    <span>No Hardware</span><span>•</span>
+    <span>Daily Earnings</span><span>•</span>
+    <span>iMine</span><span>•</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">Free Guide — Read Before You Decide</div>
+  <h1>Earn <span>Bitcoin</span><br>While You<br>Sleep</h1>
+  <p class="hero-sub">No mining rigs. No crypto experience. No complicated charts. This guide explains exactly how iMine works and what to expect before you spend a single dollar.</p>
+  <div class="hero-cta">
+    <a href="#packages" class="btn-primary">See the packages</a>
+    <span class="hero-note">Takes 5 minutes to read</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TRUTH SECTION -->
+<section class="fade-up">
+  <div class="section-label">The honest truth</div>
+  <h2>What Bitcoin<br>Mining Actually Is</h2>
+  <p>Bitcoin mining is the process of verifying transactions on the Bitcoin network. Miners get paid in Bitcoin for doing this. Traditionally, it required expensive hardware and technical knowledge most people don't have.</p>
+  <p>iMine removes all of that. You buy a mining package — they run the hardware — and your share of the earnings reflects in your account every day.</p>
+
+  <div class="truth-grid">
+    <div class="truth-item fade-up">
+      <div class="truth-num">01</div>
+      <div class="truth-title">You don't need to understand crypto</div>
+      <p class="truth-body">You don't need to know what a blockchain is, how wallets work, or what a hash rate means. iMine handles the technical side entirely.</p>
+    </div>
+    <div class="truth-item fade-up">
+      <div class="truth-num">02</div>
+      <div class="truth-title">You're not trading — you're earning</div>
+      <p class="truth-body">Trading means watching charts and guessing price movements. Mining means you earn Bitcoin as a reward for computing power. The two are completely different.</p>
+    </div>
+    <div class="truth-item fade-up">
+      <div class="truth-num">03</div>
+      <div class="truth-title">Your earnings are in Bitcoin, not rands</div>
+      <p class="truth-body">This matters. When Bitcoin's price goes up, the rand value of what you've earned goes up with it. You're accumulating an asset, not just cash.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="fade-up">
+  <div class="section-label">How it works</div>
+  <h2>Three Steps,<br>Then It Runs</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-title">Choose a package</div>
+        <p class="step-body">iMine has nine packages starting at 250 USDT. Each one gives you a set amount of mining power for 1,400 days. Bigger package = more mining power = more daily Bitcoin earned.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-title">iMine activates your mining</div>
+        <p class="step-body">After payment, your mining contract starts. iMine's equipment runs on your behalf — you don't install anything, configure anything, or maintain anything.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-title">Earnings hit your account daily</div>
+        <p class="step-body">Bitcoin earnings accumulate in your iMine account every day. You can withdraw or compound — your choice. The contract runs for 1,400 days from activation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<div class="packages-section" id="packages">
+  <div class="packages-inner fade-up">
+    <div class="section-label">The packages</div>
+    <h2>Pick Your<br>Starting Point</h2>
+    <p>All packages run for 1,400 days. The difference is the mining power — and therefore the daily Bitcoin you earn. Start where your budget allows. You can always upgrade later.</p>
+
+    <div class="pkg-grid">
+      <div class="pkg-card">
+        <div class="pkg-name">Nano</div>
+        <div class="pkg-price">250</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Micro</div>
+        <div class="pkg-price">500</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card featured">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-name">Mini</div>
+        <div class="pkg-price">1,000</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Basic</div>
+        <div class="pkg-price">2,000</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Standard</div>
+        <div class="pkg-price">3,500</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Gold</div>
+        <div class="pkg-price">10,500</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Platinum</div>
+        <div class="pkg-price">31,500</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-name">Sapphire</div>
+        <div class="pkg-price">63,000</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+      <div class="pkg-card featured">
+        <div class="pkg-badge">Max Power</div>
+        <div class="pkg-name">Diamond</div>
+        <div class="pkg-price">105,000</div>
+        <div class="pkg-unit">USDT</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="fade-up">
+  <div class="section-label">Common questions</div>
+  <h2>Before You<br>Commit</h2>
+
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-q">Is this the same as buying Bitcoin?</div>
+      <div class="faq-a">No. Buying Bitcoin means you own coins outright and your return depends on price movement. Mining means you earn Bitcoin as a reward over time, regardless of whether you bought it at a high or low price. Both carry risk — they're just different mechanisms.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What currency do I pay in?</div>
+      <div class="faq-a">Packages are priced in USDT (Tether), which is a stablecoin pegged to the US dollar. You'll need to have USDT in a crypto wallet to pay. If you're new to this, ask your iMine contact to walk you through the setup.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long does the contract run?</div>
+      <div class="faq-a">Every package runs for 1,400 days from activation — that's just under four years. During that time, your mining power is active and earnings accumulate daily.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I start with the smallest package?</div>
+      <div class="faq-a">Yes. The Nano package at 250 USDT is designed for people who want to start small and see how it works before committing more. There's no requirement to start at a higher tier.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What happens to my earnings if Bitcoin's price drops?</div>
+      <div class="faq-a">Your daily Bitcoin earnings in volume stay the same — you still receive the same amount of Bitcoin. But the rand or dollar value of those earnings will be lower while the price is down. This is why holding for the full contract duration makes sense.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<div class="cta-section fade-up">
+  <div class="section-label">Ready to start</div>
+  <h2>Pick a Package.<br>Start Mining.</h2>
+  <p>The smallest package is 250 USDT. That's your entry point into daily Bitcoin earnings with no hardware and no technical knowledge required.</p>
+  <a href="#packages" class="btn-primary">View all packages</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">iMine</div>
+  <div class="footer-note">This guide is for educational purposes. Crypto investments carry risk. Only invest what you can afford.</div>
+</footer>
+
+<script>
+  // FAQ toggle
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Fade up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
